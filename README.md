@@ -1,70 +1,69 @@
-# Getting Started with Create React App
+# Ultraverse NFT World
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A three-month front-end virtual internship. I took a static NFT marketplace
+template and turned it into a React app driven by live API data, with loading,
+empty and error states, accessible carousels and an automated test suite.
 
-## Available Scripts
+**[Live site](https://ultraverse-nft-world-ten.vercel.app/)** ·
+**[Case study](https://www.mll-creativeeng.com/case-studies/ultraverse/)**
 
-In the project directory, you can run:
+![The New Items carousel: NFT cards with creator avatars, prices, likes and live countdown timers](docs/ultraverse-new-items.jpg)
 
-### `npm start`
+## About this project
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+This was a virtual internship. I received a brief, a design reference and a
+starter template built with Create React App (the first five commits in this
+repository's history are that template). I built each feature on its own
+branch and merged it into `main`.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## What I built
 
-### `npm test`
+- **Six sections driven by live data across four pages.** Hot Collections,
+  New Items, Top Sellers, Explore, Author and Item Details each load from the
+  marketplace's REST API instead of hard-coded markup.
+- **Bad responses fail closed.** Each section checks the shape of the data
+  before rendering it. A malformed response shows an error message instead of
+  half-filled cards.
+- **Every request has three outcomes.** Skeleton loaders while it loads, a
+  message when there is nothing to show, and a clear error when the request
+  fails. Screen readers hear a status message, and `aria-busy` marks the
+  section while it loads.
+- **Accessible carousels.** The Hot Collections and New Items carousels use
+  real buttons with labels ("Previous collections", "Next collections") and a
+  list structure that screen readers can count.
+- **One clock per section.** `useItemClock` drives every countdown in a
+  section from a single timer and stops ticking when no auction is still
+  running, instead of one interval per card.
+- **Explore sorting and paging.** Sorting by price or likes cancels the
+  previous request with an `AbortController`, so a slow response can't
+  overwrite a newer one. "Load more" reveals four cards at a time.
+- **Scroll animations that respect `prefers-reduced-motion`.**
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Tests
 
-### `npm run build`
+93 tests across 7 suites, written with Jest and React Testing Library. They
+cover loading, empty, error and malformed-data states for every API-driven
+section, the countdown timers and the scroll-animation component.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```sh
+npm test
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Run locally
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```sh
+npm ci
+npm start
+```
 
-### `npm run eject`
+Open http://localhost:3000. The app reads from the internship's public API,
+so no keys or configuration are needed.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Built with
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+React 17 · React Router 6 · react-slick · AOS · Jest · React Testing Library
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Credits
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The starter template and API were provided by the internship program. Images
+come from Freepik, Giphy and Pexels (see `image-credits.txt`).
